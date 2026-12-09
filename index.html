@@ -341,13 +341,41 @@
     .circle-link:hover { text-decoration: underline; }
 
     /* ============================================================
-       EVENT CARD IMAGES — CIRCULAR
+       UPCOMING EVENTS — VERTICAL LIST WITH DESCRIPTION
     ============================================================ */
+    #events-grid-wrap {
+      max-width: 100% !important;
+    }
+    .events-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--unit--default) * 2.5);
+    }
+    .event-row {
+      display: flex;
+      flex-direction: row;
+      gap: calc(var(--unit--default) * 1.5);
+      align-items: flex-start;
+      position: relative;
+    }
+    .event-img-side {
+      flex: 0 0 38%;
+      position: relative;
+    }
+    .event-desc {
+      flex: 1;
+      font-size: var(--font-size--s);
+      line-height: 1.6;
+      padding-top: calc(var(--unit--default) * 0.25);
+    }
     #programme .artist-card-img-wrap {
       aspect-ratio: 1 !important;
       padding-bottom: 0 !important;
       width: 100%;
-      border-radius: 50%;
+      border-radius: 0 !important;
       overflow: hidden;
       position: relative;
     }
@@ -381,17 +409,6 @@
       background-color: #fff;
     }
 
-    /* Upcoming events: constrain to col-left width, 1fr columns = exact collectives size */
-    #events-grid-wrap {
-      max-width: 55%;
-    }
-    #programme .artists-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: calc(var(--unit--default) * 0.75);
-    }
-    #programme .artists-grid > li {
-      min-width: 0;
-    }
 
     /* Donation buttons: 2-column square grid */
     #sustainability .circles-grid {
@@ -740,27 +757,42 @@
         <div><h1 class="text-large break-words">Upcoming Events</h1></div>
       </div>
       <div class="col-right-only" id="events-grid-wrap">
-        <ul class="artists-grid">
-          <!-- «Братья Вомбатовы» — 11 дек. (with link chooser popup) -->
-          <li class="event-card-wrap">
-            <div class="artist-card event-toggle" id="toggle-vombatovy" role="button" tabindex="0">
-              <div class="artist-card-img-wrap"><img class="object-cover" src="poster-bratya-vombatovy.png" alt="«Братья Вомбатовы»" loading="lazy" /></div>
-              <div class="artist-card-name text-default">«Братья Вомбатовы» — 11 дек.</div>
+        <ul class="events-list">
+          <!-- «Братья Вомбатовы» — 11 дек. -->
+          <li class="event-row">
+            <div class="event-img-side">
+              <div class="artist-card event-toggle" id="toggle-vombatovy" role="button" tabindex="0">
+                <div class="artist-card-img-wrap"><img class="object-cover" src="poster-bratya-vombatovy.png" alt="«Братья Вомбатовы»" loading="lazy" /></div>
+                <div class="artist-card-name text-default">«Братья Вомбатовы» — 11 дек.</div>
+              </div>
+              <div class="event-popup" id="popup-vombatovy">
+                <p class="popup-label">Choose your ticket</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoJ4e7cA-0edcPRz-p3wN7kUBDZQlr5BAL9PDwqBShLq1n9g/viewform?pli=1" target="_blank" class="popup-link">Spectators →</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSf0b2jKW7UrS3Jfq9VBNxnCMYOujLYX8OhZFunebaT_EQxEVg/viewform" target="_blank" class="popup-link">Participants →</a>
+              </div>
             </div>
-            <div class="event-popup" id="popup-vombatovy">
-              <p class="popup-label">Choose your ticket</p>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoJ4e7cA-0edcPRz-p3wN7kUBDZQlr5BAL9PDwqBShLq1n9g/viewform?pli=1" target="_blank" class="popup-link">Spectators →</a>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSf0b2jKW7UrS3Jfq9VBNxnCMYOujLYX8OhZFunebaT_EQxEVg/viewform" target="_blank" class="popup-link">Participants →</a>
-            </div>
+            <div class="event-desc">Артель «Братья Вомбатовы» это проект, посвященный разным видам русскоязычного творчества в Мельбурне. Основная его идея – дать возможность всем желающим поделиться своими творческими начинаниями (и продолжениями) с аудиторией, независимо от жанра и уровня профессионализма. Мы призываем каждого из вас прошерстить свои тумбочки, письменные столы, карты памяти и телефоны – быть может, там есть послания, которые всегда хотелось озвучить, но никогда не было подходящего повода.<br><br>Приносите стихи, прозу, короткометражки, картины, скетчи и инсталляции. В залах Русского дома мы будем слушать друг друга, смотреть фильмы, рассматривать работы и разговаривать с их авторами. Здесь есть место и ностальгии, и грусти, и радости.</div>
           </li>
-          <li><a href="https://www.trybooking.com/au/event/DDT-XX-CENTURY-1674288" target="_blank" class="artist-card">
-            <div class="artist-card-img-wrap"><img class="object-cover" src="poster-ddt.png" alt="DDT: XX Century" loading="lazy" /></div>
-            <div class="artist-card-name text-default">DDT: XX Century — Cinema Nova 11.12</div>
-          </a></li>
-          <li><a href="https://toniq.events/e/vikaskladchikovamelbourne" target="_blank" class="artist-card">
-            <div class="artist-card-img-wrap"><img class="object-cover" src="poster-vika.png" alt="Вика Складчикова" loading="lazy" /></div>
-            <div class="artist-card-name text-default">Вика Складчикова: Сольный стендап концерт в Мельбурне 19 дек.</div>
-          </a></li>
+          <!-- DDT: XX Century -->
+          <li class="event-row">
+            <div class="event-img-side">
+              <a href="https://www.trybooking.com/au/event/DDT-XX-CENTURY-1674288" target="_blank" class="artist-card">
+                <div class="artist-card-img-wrap"><img class="object-cover" src="poster-ddt.png" alt="DDT: XX Century" loading="lazy" /></div>
+                <div class="artist-card-name text-default">DDT: XX Century — Cinema Nova 11.12</div>
+              </a>
+            </div>
+            <div class="event-desc">For one night only in Melbourne, experience a century of Russian history through the music of one of the country's most iconic rock bands.<br><br>From Malevich's Black Square to the "Black Dog of Petersburg", the film DDT: XX Century is director Sergei Kuznetsov's cinematic journey through the "short twentieth century", told through the music of Yuri Shevchuk and DDT.</div>
+          </li>
+          <!-- Вика Складчикова -->
+          <li class="event-row">
+            <div class="event-img-side">
+              <a href="https://toniq.events/e/vikaskladchikovamelbourne" target="_blank" class="artist-card">
+                <div class="artist-card-img-wrap"><img class="object-cover" src="poster-vika.png" alt="Вика Складчикова" loading="lazy" /></div>
+                <div class="artist-card-name text-default">Вика Складчикова: Сольный стендап концерт в Мельбурне 19 дек.</div>
+              </a>
+            </div>
+            <div class="event-desc">Вика – та самая подруга, которая обещала рассказать «только одну историю», а через пять минут уже изображает и маму, и бывшего, и себя на приёме у психолога. В ней уживаются пацанская прямота и нежность. И если уж она взялась за историю про отношения, первой достанется ей самой.<br><br>Вы могли видеть Вику в Stand Up на ТНТ, «Женском стендапе», «Натальной карте» и «Я себя знаю!». Её первый сольник на ютубе собрал больше 10 миллионов просмотров. А тут целый вечер с Викой вживую. Лучше подарка под Новый год и не придумаешь.</div>
+          </li>
         </ul>
       </div>
     </section>
