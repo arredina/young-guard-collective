@@ -624,6 +624,16 @@
     }
     .event-toggle:hover .artist-card-name { text-decoration: underline; }
 
+    .event-register {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      gap: calc(var(--unit--default) * 0.75);
+      padding-top: calc(var(--unit--default) * 0.25);
+    }
+    #row-vombatovy.open .event-desc { display: none; }
+    #row-vombatovy.open .event-register { display: flex; }
+
     .event-popup {
       display: none;
       position: absolute;
@@ -759,19 +769,19 @@
       <div class="col-right-only" id="events-grid-wrap">
         <ul class="events-list">
           <!-- «Братья Вомбатовы» — 11 дек. -->
-          <li class="event-row">
+          <li class="event-row" id="row-vombatovy">
             <div class="event-img-side">
               <div class="artist-card event-toggle" id="toggle-vombatovy" role="button" tabindex="0">
                 <div class="artist-card-img-wrap"><img class="object-cover" src="poster-bratya-vombatovy.png" alt="«Братья Вомбатовы»" loading="lazy" /></div>
                 <div class="artist-card-name text-default">«Братья Вомбатовы» — 11 дек.</div>
               </div>
-              <div class="event-popup" id="popup-vombatovy">
-                <p class="popup-label">Choose your ticket</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoJ4e7cA-0edcPRz-p3wN7kUBDZQlr5BAL9PDwqBShLq1n9g/viewform?pli=1" target="_blank" class="popup-link">Spectators →</a>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSf0b2jKW7UrS3Jfq9VBNxnCMYOujLYX8OhZFunebaT_EQxEVg/viewform" target="_blank" class="popup-link">Participants →</a>
-              </div>
             </div>
-            <div class="event-desc">Артель «Братья Вомбатовы» это проект, посвященный разным видам русскоязычного творчества в Мельбурне. Основная его идея – дать возможность всем желающим поделиться своими творческими начинаниями (и продолжениями) с аудиторией, независимо от жанра и уровня профессионализма. Мы призываем каждого из вас прошерстить свои тумбочки, письменные столы, карты памяти и телефоны – быть может, там есть послания, которые всегда хотелось озвучить, но никогда не было подходящего повода.<br><br>Приносите стихи, прозу, короткометражки, картины, скетчи и инсталляции. В залах Русского дома мы будем слушать друг друга, смотреть фильмы, рассматривать работы и разговаривать с их авторами. Здесь есть место и ностальгии, и грусти, и радости.</div>
+            <div class="event-desc" id="desc-vombatovy">Артель «Братья Вомбатовы» это проект, посвященный разным видам русскоязычного творчества в Мельбурне. Основная его идея – дать возможность всем желающим поделиться своими творческими начинаниями (и продолжениями) с аудиторией, независимо от жанра и уровня профессионализма. Мы призываем каждого из вас прошерстить свои тумбочки, письменные столы, карты памяти и телефоны – быть может, там есть послания, которые всегда хотелось озвучить, но никогда не было подходящего повода.<br><br>Приносите стихи, прозу, короткометражки, картины, скетчи и инсталляции. В залах Русского дома мы будем слушать друг друга, смотреть фильмы, рассматривать работы и разговаривать с их авторами. Здесь есть место и ностальгии, и грусти, и радости.</div>
+            <div class="event-register" id="register-vombatovy">
+              <p class="popup-label">Register</p>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoJ4e7cA-0edcPRz-p3wN7kUBDZQlr5BAL9PDwqBShLq1n9g/viewform?pli=1" target="_blank" class="popup-link">Spectators →</a>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSf0b2jKW7UrS3Jfq9VBNxnCMYOujLYX8OhZFunebaT_EQxEVg/viewform" target="_blank" class="popup-link">Participants →</a>
+            </div>
           </li>
           <!-- DDT: XX Century -->
           <li class="event-row">
@@ -1157,16 +1167,15 @@
     }
   });
 
-  // ---- Event link chooser popup ----
+  // ---- Event registration panel ----
   document.getElementById('toggle-vombatovy').addEventListener('click', function(e) {
-    const popup = document.getElementById('popup-vombatovy');
-    popup.classList.toggle('open');
+    document.getElementById('row-vombatovy').classList.toggle('open');
     e.stopPropagation();
   });
   document.addEventListener('click', function() {
-    document.getElementById('popup-vombatovy').classList.remove('open');
+    document.getElementById('row-vombatovy').classList.remove('open');
   });
-  document.getElementById('popup-vombatovy').addEventListener('click', function(e) {
+  document.getElementById('register-vombatovy').addEventListener('click', function(e) {
     e.stopPropagation();
   });
 
