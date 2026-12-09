@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Homepage - Rizomes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --color--black: #000;
+      --color--white: #fff;
+      --color--default: #F7E8A1;
+
+      --font-size--s--base:  20px;
+      --font-size--d--base:  28px;
+      --font-size--m--base:  38px;
+      --font-size--l--base:  80px;
+      --line-height--s--base: 24px;
+      --line-height--d--base: 32px;
+      --line-height--m--base: 42px;
+      --line-height--l--base: 84px;
+      --letter-spacing--s:  .0125em;
+      --letter-spacing--d:  .005em;
+      --letter-spacing--m:  0;
+      --letter-spacing--l:  .001em;
+
+      --font-size--s: var(--font-size--s--base);
+      --font-size--d: var(--font-size--d--base);
+      --font-size--m: var(--font-size--m--base);
+      --font-size--l: var(--font-size--l--base);
+      --line-height--s: var(--line-height--s--base);
+      --line-height--d: var(--line-height--d--base);
+      --line-height--m: var(--line-height--m--base);
+      --line-height--l: var(--line-height--l--base);
+
+      --border-width--default: 1.5px;
+      --unit--default: 20px;
+      --width--modal: 60%;
+      --z-index--header: 100;
+      --z-index--line: 1;
+    }
+
+    @media (max-width: 1240px) {
+      :root {
+        --font-size--d: calc(var(--font-size--d--base) - 4px);
+        --font-size--m: calc(var(--font-size--m--base) - 10px);
+        --font-size--l: calc(var(--font-size--l--base) - 22px);
+        --line-height--d: calc(var(--line-height--d--base) - 4px);
+        --line-height--m: calc(var(--line-height--m--base) - 10px);
+        --line-height--l: calc(var(--line-height--l--base) - 22px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --font-size--d: calc(var(--font-size--d--base) - 8px);
+        --font-size--m: calc(var(--font-size--m--base) - 12px);
+        --font-size--l: calc(var(--font-size--l--base) - 40px);
+        --line-height--d: calc(var(--line-height--d--base) - 8px);
+        --line-height--m: calc(var(--line-height--m--base) - 12px);
+        --line-height--l: calc(var(--line-height--l--base) - 40px);
+      }
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-style: solid;
+      border-width: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      tab-size: 4;
+    }
+
+    body {
+      background-color: var(--color--default);
+      font-family: 'Archivo', Helvetica Neue, Helvetica, Arial, sans-serif;
+      font-weight: 300;
+      line-height: inherit;
+      color: var(--color--black);
+    }
+
+    h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+    a { color: inherit; text-decoration: none; }
+    ul, menu, ol { list-style: none; }
+    img, video { display: block; height: auto; max-width: 100%; }
+    button { cursor: pointer; background: none; font-family: inherit; font-size: inherit; color: inherit; }
+
+    /* ============================================================
+       TYPOGRAPHY HELPERS
+    ============================================================ */
+    .text-small {
+      font-size: var(--font-size--s);
+      line-height: var(--line-height--s);
+      letter-spacing: var(--letter-spacing--s);
+    }
+    .text-default {
+      font-size: var(--font-size--d);
+      line-height: var(--line-height--d);
+      letter-spacing: var(--letter-spacing--d);
+    }
+    .text-medium {
+      font-size: var(--font-size--m);
+      line-height: var(--line-height--m);
+      letter-spacing: var(--letter-spacing--m);
+    }
+    .text-large {
+      font-size: var(--font-size--l);
+      line-height: var(--line-height--l);
+      letter-spacing: var(--letter-spacing--l);
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: var(--z-index--header);
+      border-bottom: var(--border-width--default) solid var(--color--black);
+      background: var(--color--default);
+    }
+
+    .header-inner {
+      padding: calc(var(--unit--default) * 1);
+      display: flex;
+      gap: calc(var(--unit--default) * 2);
+      font-size: var(--font-size--d);
+      line-height: var(--line-height--d);
+      align-items: flex-start;
+    }
+
+    .header-left { flex: 1; }
+
+    .menu-toggle {
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .menu-toggle:hover { text-decoration: underline; }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-top: 0;
+    }
+
+    nav ul li { padding-right: 50px; }
+
+    nav ul li a:hover { text-decoration: underline; }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(var(--unit--default) * 2);
+      white-space: nowrap;
+    }
+
+    .header-right a:hover,
+    .header-right button:hover { text-decoration: underline; }
+
+    .lang-btn {
+      text-transform: uppercase;
+      width: 4ch;
+      text-align: left;
+    }
+
+    /* ============================================================
+       MAIN WRAPPER — vertical dividing line
+    ============================================================ */
+    .page-wrap {
+      position: relative;
+      padding-top: calc(var(--line-height--d) + var(--unit--default) * 2 + var(--border-width--default));
+    }
+
+    .vert-line {
+      position: absolute;
+      top: 0; bottom: 0;
+      border-left: var(--border-width--default) solid var(--color--black);
+      z-index: var(--z-index--line);
+      pointer-events: none;
+      /* sits at the right edge of the left column = left edge of the right column */
+      right: calc(var(--width--modal) - var(--border-width--default));
+    }
+
+    /* ============================================================
+       SECTION LAYOUT
+    ============================================================ */
+    .section {
+      --gap: calc(var(--unit--default) * 2);
+      --col-left: calc(100% - var(--width--modal) - var(--gap) / 2);
+      --col-right: calc(var(--width--modal) - var(--gap) / 2);
+      display: grid;
+      grid-template-columns: var(--col-left) var(--col-right);
+      column-gap: var(--gap);
+      row-gap: calc(var(--unit--default) * 3);
+      padding: calc(var(--unit--default) * 4) calc(var(--unit--default) * 1);
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        grid-template-columns: 1fr;
+        row-gap: calc(var(--unit--default) * 2);
+      }
+      .vert-line { display: none; }
+    }
+
+    /* span both columns */
+    .col-full  { grid-column: 1 / -1; }
+    /* right column only */
+    .col-right-only { grid-column: 2; }
+    /* span only the right column, aligned right */
+    .col-right-heading {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .col-right-heading > * {
+      width: var(--width--modal);
+      padding-left: calc(var(--unit--default) * 1);
+    }
+
+    /* ============================================================
+       PROSE TEXT
+    ============================================================ */
+    .prose { max-width: 65ch; }
+    .prose p + p { margin-top: 1em; }
+    .prose em { font-style: italic; }
+    .prose a { text-decoration: underline; }
+    .prose a:hover { text-decoration: none; }
+
+    /* ============================================================
+       HOVER UNDERLINE
+    ============================================================ */
+    .hover-ul:hover { text-decoration: underline; }
+
+    /* ============================================================
+       SWIPER OVERRIDES
+    ============================================================ */
+    .swiper { width: 100%; }
+
+    /* ============================================================
+       CIRCLE LINKS COMPONENT
+       4 decorative lines (top, right, bottom, left) extend outward
+    ============================================================ */
+    .circles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 225px);
+      gap: calc(var(--unit--default) * 1);
+    }
+
+    @media (max-width: 768px) {
+      .circles-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (min-width: 1024px) {
+      .circles-grid { grid-template-columns: repeat(auto-fill, 325px); }
+    }
+
+    .circle-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+    }
+
+    /* the 4 lines (top, right, bottom, left) */
+    .circle-item::before,
+    .circle-item::after,
+    .circle-item .line-h2,
+    .circle-item .line-v2 {
+      content: "";
+      position: absolute;
+      display: block;
+    }
+    /* top line */
+    .circle-item::before {
+      left: calc(var(--unit--default) * -0.5);
+      right: 0;
+      top: 0;
+      border-top: var(--border-width--default) solid var(--color--black);
+      width: calc(100% + var(--unit--default));
+      transform: translateX(calc(var(--unit--default) * -0.5)) translateY(calc(var(--border-width--default) * -0.5));
+    }
+    /* right line */
+    .circle-item::after {
+      right: 0;
+      top: 0;
+      bottom: 0;
+      border-right: var(--border-width--default) solid var(--color--black);
+      height: calc(100% + var(--unit--default));
+      transform: translateY(calc(var(--unit--default) * -0.5)) translateX(calc(var(--border-width--default) * 0.5));
+    }
+    /* bottom line */
+    .circle-item .line-h2 {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-bottom: var(--border-width--default) solid var(--color--black);
+      width: calc(100% + var(--unit--default));
+      transform: translateX(calc(var(--unit--default) * -0.5)) translateY(calc(var(--border-width--default) * 0.5));
+    }
+    /* left line */
+    .circle-item .line-v2 {
+      left: 0;
+      top: 0;
+      bottom: 0;
+      border-left: var(--border-width--default) solid var(--color--black);
+      height: calc(100% + var(--unit--default));
+      transform: translateY(calc(var(--unit--default) * -0.5)) translateX(calc(var(--border-width--default) * -0.5));
+    }
+
+    .circle-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: var(--border-width--default) solid var(--color--black);
+      font-size: var(--font-size--d);
+      line-height: var(--line-height--d);
+      padding: calc(var(--unit--default) * 2);
+    }
+    .circle-link:hover { text-decoration: underline; }
+
+    /* ============================================================
+       EVENT CARD IMAGES — CIRCULAR
+    ============================================================ */
+    #programme .artist-card-img-wrap {
+      aspect-ratio: 1 !important;
+      padding-bottom: 0 !important;
+      width: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ============================================================
+       DONATION CIRCLES
+    ============================================================ */
+    .donation-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .donation-circle {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      border: var(--border-width--default) solid var(--color--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s;
+      text-align: center;
+    }
+
+    .donation-circle.selected .circle-link {
+      background-color: #fff;
+    }
+
+    /* Upcoming events: constrain to col-left width, 1fr columns = exact collectives size */
+    #events-grid-wrap {
+      max-width: 55%;
+    }
+    #programme .artists-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: calc(var(--unit--default) * 0.75);
+    }
+    #programme .artists-grid > li {
+      min-width: 0;
+    }
+
+    /* Donation buttons: 2-column square grid */
+    #sustainability .circles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    #sustainability .circle-link {
+      border: none !important;
+      border-radius: 0 !important;
+    }
+    .donation-circle--spacer {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    /* Donate: plain underlined text button */
+    .donate-text-btn {
+      background: none;
+      border: none;
+      font-size: var(--font-size--d);
+      line-height: var(--line-height--d);
+      text-decoration: underline;
+      cursor: pointer;
+      color: inherit;
+      padding: 0;
+      margin-top: calc(var(--unit--default) * 1.5);
+      display: block;
+    }
+    .donate-text-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    @media (max-width: 768px) {
+      .col-right-only { grid-column: 1; }
+    }
+
+
+    /* ============================================================
+       ARTIST CARDS GRID
+    ============================================================ */
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: calc(var(--unit--default) * 1);
+    }
+
+    @media (min-width: 768px) {
+      .artists-grid { grid-template-columns: repeat(auto-fill, 225px); }
+    }
+
+    @media (min-width: 1024px) {
+      .artists-grid { grid-template-columns: repeat(auto-fill, 325px); }
+    }
+
+    .artist-card {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--unit--default) * 1);
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .artist-card-img-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 75%;
+    }
+
+    .artist-card-img-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .artist-card-name {
+      text-align: center;
+      font-size: var(--font-size--d);
+      line-height: var(--line-height--d);
+    }
+
+    .artist-card:hover .artist-card-name { text-decoration: underline; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      display: grid;
+      grid-template-columns: 1fr var(--width--modal);
+    }
+
+    @media (max-width: 768px) {
+      .footer { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .footer { grid-template-columns: 1fr; }
+    }
+
+    .footer-left {
+      background-color: #F7E8A1;
+      padding: calc(var(--unit--default) * 4) calc(var(--unit--default) * 1);
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--unit--default) * 4);
+      font-size: var(--font-size--d);
+      line-height: var(--line-height--d);
+    }
+
+    .footer-right {
+      padding: calc(var(--unit--default) * 4) calc(var(--unit--default) * 1);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 125px);
+      gap: calc(var(--unit--default) * 1);
+      align-items: start;
+    }
+
+    .footer-right ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      font-size: var(--font-size--d);
+      line-height: var(--line-height--d);
+    }
+
+    .footer-right ul li a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .aspect-16-10 { aspect-ratio: 16 / 10; }
+    .w-full { width: 100%; }
+    .object-contain { object-fit: contain; object-position: center; }
+    .object-cover  { object-fit: cover;   object-position: center; }
+    .break-words { overflow-wrap: break-word; }
+
+    /* Swiper arrows */
+    .swiper-nav {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--unit--default) * 2);
+    }
+    .swiper-btn {
+      flex-shrink: 0;
+      width: calc(var(--unit--default) * 3.5);
+      height: auto;
+    }
+    .swiper-btn svg { overflow: visible; display: block; width: 100%; }
+    .swiper-btn-prev svg { transform: rotate(180deg); }
+
+    @media (max-width: 767px) { .swiper-btn { display: none; } }
+
+    /* ============================================================
+       COLLECTIVES GRID
+    ============================================================ */
+    .collectives-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: calc(var(--unit--default) * 0.75);
+      list-style: none;
+    }
+
+    .collective-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .collective-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(var(--unit--default) * 0.75);
+      width: 100%;
+      text-decoration: none;
+      padding: calc(var(--unit--default) * 0.4);
+    }
+
+    .collective-img-wrap {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .collective-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .collective-name {
+      font-size: var(--font-size--s);
+      line-height: var(--line-height--s);
+      text-align: center;
+      color: #fff;
+    }
+
+    .collective-card:hover .collective-name { text-decoration: underline; }
+
+    /* ============================================================
+       EVENT LINK CHOOSER POPUP
+    ============================================================ */
+    .event-card-wrap {
+      position: relative;
+    }
+
+    .event-toggle {
+      cursor: pointer;
+    }
+    .event-toggle:hover .artist-card-name { text-decoration: underline; }
+
+    .event-popup {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: calc(100% + calc(var(--unit--default) * 0.5));
+      z-index: 50;
+      background: var(--color--black);
+      color: var(--color--white);
+      padding: calc(var(--unit--default) * 1.25);
+      min-width: 220px;
+      flex-direction: column;
+      gap: calc(var(--unit--default) * 0.75);
+    }
+
+    .event-popup.open { display: flex; }
+
+    .popup-label {
+      font-size: var(--font-size--s);
+      line-height: var(--line-height--s);
+      opacity: 0.5;
+      margin-bottom: calc(var(--unit--default) * 0.25);
+    }
+
+    .popup-link {
+      font-size: var(--font-size--d);
+      line-height: var(--line-height--d);
+      color: var(--color--white);
+      text-decoration: none;
+      border-bottom: var(--border-width--default) solid rgba(255,255,255,0.2);
+      padding-bottom: calc(var(--unit--default) * 0.5);
+    }
+    .popup-link:last-child { border-bottom: none; padding-bottom: 0; }
+    .popup-link:hover { text-decoration: underline; }
+
+    /* Rizomes logo in footer */
+    .footer-logo-svg { display: block; width: 100%; max-width: 240px; }
+
+    /* ============================================================
+       NEW PALETTE — white text on dark backgrounds
+    ============================================================ */
+    section[style*="1D6813"] { color: #fff; }
+    section[style*="1D6813"] .circle-link { border-color: rgba(255,255,255,0.5); }
+    section[style*="1D6813"] .circle-item::before,
+    section[style*="1D6813"] .circle-item::after,
+    section[style*="1D6813"] .circle-item .line-h2,
+    section[style*="1D6813"] .circle-item .line-v2 { border-color: rgba(255,255,255,0.25); }
+
+    section[style*="2C3FAB"] { color: #fff; }
+    section[style*="2C3FAB"] .circle-link { border-color: rgba(255,255,255,0.5); }
+    section[style*="2C3FAB"] .circle-item::before,
+    section[style*="2C3FAB"] .circle-item::after,
+    section[style*="2C3FAB"] .circle-item .line-h2,
+    section[style*="2C3FAB"] .circle-item .line-v2 { border-color: rgba(255,255,255,0.25); }
+
+    section[style*="E04507"] { color: #fff; }
+    section[style*="E04507"] .circle-link { border-color: rgba(255,255,255,0.5); }
+    section[style*="E04507"] .circle-item::before,
+    section[style*="E04507"] .circle-item::after,
+    section[style*="E04507"] .circle-item .line-h2,
+    section[style*="E04507"] .circle-item .line-v2 { border-color: rgba(255,255,255,0.25); }
+
+    /* header uses pale yellow */
+    header { background: #F7E8A1; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <menu>
+        <button class="menu-toggle" id="menuToggle">menu</button>
+        <ul id="mainNav" style="display:none;" class="text-default">
+          <li><a href="#intro" class="hover-ul">About</a></li>
+          <li><a href="#programme" class="hover-ul">Upcoming Events</a></li>
+          <li><a href="#timetable" class="hover-ul">Collectives</a></li>
+          <li><a href="#forest" class="hover-ul">Russian House</a></li>
+          <li><a href="#art" class="hover-ul">Art</a></li>
+          <li><a href="#architecture" class="hover-ul">Music</a></li>
+          <li><a href="#archive" class="hover-ul">Archive</a></li>
+          <li><a href="#contact" class="hover-ul">Contact</a></li>
+        </ul>
+      </menu>
+    </div>
+    <div class="header-right text-default">
+      <div>
+        <button class="lang-btn hover-ul" style="font-weight:600">EN</button>
+        /
+        <button class="lang-btn hover-ul">RUS</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     MAIN
+============================================================ -->
+<div class="page-wrap">
+  <!-- vertical divider line -->
+  <div class="vert-line" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- INTRO 1: Date + Tagline -->
+    <section id="intro" style="background-color:#F7E8A1;" class="section" style="padding-top: calc(var(--unit--default)*6);">
+      <div><!-- left column empty --></div>
+      <div>
+        <div class="prose text-medium">
+          <p>Young Guard Collective</p>
+          <p>Curating and mediating creative forms of entertainment along with genuine love for the community.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO 2: Description + Slideshow -->
+    <section id="intro-2" style="background-color:#F7E8A1;" class="section">
+      <div>
+        <div class="prose text-default">
+          <p><em>Young Guard is a youth collective of volunteers who strive to bring people together through cultural exchange. Based at the Russian House in Fitzroy for the past 3 years, the group has successfully developed a platform for creative and inquisitive minds to express themselves.</em></p>
+        </div>
+      </div>
+      <div><!-- right column empty --></div>
+    </section>
+
+    <!-- PROGRAMME -->
+    <section id="programme" style="background-color:#1D6813;" class="section">
+      <div class="col-right-heading">
+        <div><h1 class="text-large break-words">Upcoming Events</h1></div>
+      </div>
+      <div class="col-right-only" id="events-grid-wrap">
+        <ul class="artists-grid">
+          <!-- «Братья Вомбатовы» — 11 дек. (with link chooser popup) -->
+          <li class="event-card-wrap">
+            <div class="artist-card event-toggle" id="toggle-vombatovy" role="button" tabindex="0">
+              <div class="artist-card-img-wrap"><img class="object-cover" src="poster-bratya-vombatovy.png" alt="«Братья Вомбатовы»" loading="lazy" /></div>
+              <div class="artist-card-name text-default">«Братья Вомбатовы» — 11 дек.</div>
+            </div>
+            <div class="event-popup" id="popup-vombatovy">
+              <p class="popup-label">Choose your ticket</p>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoJ4e7cA-0edcPRz-p3wN7kUBDZQlr5BAL9PDwqBShLq1n9g/viewform?pli=1" target="_blank" class="popup-link">Spectators →</a>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSf0b2jKW7UrS3Jfq9VBNxnCMYOujLYX8OhZFunebaT_EQxEVg/viewform" target="_blank" class="popup-link">Participants →</a>
+            </div>
+          </li>
+          <li><a href="https://www.trybooking.com/au/event/DDT-XX-CENTURY-1674288" target="_blank" class="artist-card">
+            <div class="artist-card-img-wrap"><img class="object-cover" src="poster-ddt.png" alt="DDT: XX Century" loading="lazy" /></div>
+            <div class="artist-card-name text-default">DDT: XX Century — Cinema Nova 11.12</div>
+          </a></li>
+          <li><a href="https://toniq.events/e/vikaskladchikovamelbourne" target="_blank" class="artist-card">
+            <div class="artist-card-img-wrap"><img class="object-cover" src="poster-vika.png" alt="Вика Складчикова" loading="lazy" /></div>
+            <div class="artist-card-name text-default">Вика Складчикова: Сольный стендап концерт в Мельбурне 19 дек.</div>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section id="timetable" style="background-color:#2C3FAB;" class="section">
+      <div class="col-right-heading">
+        <div><h1 class="text-large break-words">Collectives</h1></div>
+      </div>
+      <div>
+        <ul class="collectives-grid">
+          <!-- Row 1: SoundCheck (before line) | Russian Language Cafe (after line) -->
+          <li class="collective-item">
+            <a href="https://tr.ee/gp9xi4ToOM" target="_blank" class="collective-card">
+              <div class="collective-img-wrap">
+                <img src="https://ugc.production.linktr.ee/6e5d5749-bbe5-4c43-88c8-e8176a1f3152_photo-2026-04-29-19.23.24.jpeg" alt="Electronic Experiences | SoundCheck" />
+              </div>
+              <span class="collective-name">Electronic Experiences | SoundCheck</span>
+            </a>
+          </li>
+          <li class="collective-item">
+            <a href="https://tr.ee/8eKch6Bolv" target="_blank" class="collective-card">
+              <div class="collective-img-wrap">
+                <img src="https://ugc.production.linktr.ee/c1663499-a5bf-4a7d-b467-fcd4143c1e10_photo-2026-07-28-20.32.04.jpeg" alt="Russian Language Cafe" />
+              </div>
+              <span class="collective-name">Russian Language Cafe</span>
+            </a>
+          </li>
+          <!-- Row 2: Standup | Malevich -->
+          <li class="collective-item">
+            <a href="https://tr.ee/2E80hN8dG0" target="_blank" class="collective-card">
+              <div class="collective-img-wrap">
+                <img src="https://ugc.production.linktr.ee/9c1e539c-0376-4d8e-81b9-225e87c4afe1_Untitled-design--2-.png" alt="Standup Comedy Club Hahashki" />
+              </div>
+              <span class="collective-name">Standup Comedy Club Hahashki</span>
+            </a>
+          </li>
+          <li class="collective-item">
+            <a href="https://tr.ee/gG8TfbRbP2" target="_blank" class="collective-card">
+              <div class="collective-img-wrap">
+                <img src="https://ugc.production.linktr.ee/438fa8bc-37da-46a8-8b5f-e940a99b8073_Untitled-design--1-.png" alt="Malevich Theatre" />
+              </div>
+              <span class="collective-name">Malevich Theatre</span>
+            </a>
+          </li>
+          <!-- Row 3: Polemika -->
+          <li class="collective-item">
+            <a href="https://tr.ee/mdRvsoltAS" target="_blank" class="collective-card">
+              <div class="collective-img-wrap">
+                <img src="https://ugc.production.linktr.ee/e1f16b88-9386-4f11-82fa-a359083c6f99_487380645-626179266884897-6321448722646538077-n.jpeg" alt="Artists Touring Agency | Polemika" />
+              </div>
+              <span class="collective-name">Artists Touring Agency | Polemika</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FOREST / TREE FARM -->
+    <section id="forest" style="background-color:#E04507;" class="section">
+      <div class="col-right-heading">
+        <div><h1 class="text-large break-words">Russian House</h1></div>
+      </div>
+      <div>
+        <div class="prose text-medium">
+          <p>text about Russian House text about Russian House text about Russian House text about Russian House text about Russian House</p>
+        </div>
+      </div>
+      <div><!-- spacer --></div>
+      <div>
+        <div class="prose text-default">
+          <p>text about Russian House text about Russian House text about Russian House text about Russian House text about Russian House text about Russian House text about Russian House text about Russian House text about Russian House text about Russian House text about Russian House</p>
+        </div>
+      </div>
+      <!-- Slideshow: full width -->
+      <div class="col-full">
+        <div class="swiper-nav">
+          <button class="swiper-btn swiper-btn-prev" id="forestPrev">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99.2 109.8" style="stroke-linecap:round;">
+              <path fill="none" stroke="currentColor" stroke-width="3" d="M93.8 104.8S74.6 54.9 4.6 54.9C74.6 54.9 93.8 5 93.8 5" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </button>
+          <div class="swiper" id="forestSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><img class="aspect-16-10 w-full object-contain" src="https://cms.rizomes.com/media/pages/home/22100accef-1735555781/forest_image2-1440x.png" alt="" loading="lazy" /></div>
+            </div>
+          </div>
+          <button class="swiper-btn" id="forestNext">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99.2 109.8" style="stroke-linecap:round;">
+              <path fill="none" stroke="currentColor" stroke-width="3" d="M93.8 104.8S74.6 54.9 4.6 54.9C74.6 54.9 93.8 5 93.8 5" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ART -->
+    <section id="art" style="background-color:#2C3FAB;" class="section">
+      <div class="col-right-heading">
+        <div><h1 class="text-large break-words">Art</h1></div>
+      </div>
+      <div>
+        <div class="prose text-medium">
+          <p>Young Guard is a creative platform for musicians, designers, architects, visual artists, and creators of all kinds.</p>
+        </div>
+      </div>
+      <div><!-- spacer --></div>
+      <div>
+        <div class="prose text-default">
+          <p>text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art</p>
+          <p>text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art text about art</p>
+        </div>
+      </div>
+      <!-- Slideshow: full width -->
+      <div class="col-full">
+        <div class="swiper-nav">
+          <button class="swiper-btn swiper-btn-prev" id="artPrev">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99.2 109.8" style="stroke-linecap:round;">
+              <path fill="none" stroke="currentColor" stroke-width="3" d="M93.8 104.8S74.6 54.9 4.6 54.9C74.6 54.9 93.8 5 93.8 5" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </button>
+          <div class="swiper" id="artSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><img class="aspect-16-10 w-full object-contain" src="art-1.png" alt="Art 1" loading="lazy" /></div>
+              <div class="swiper-slide"><img class="aspect-16-10 w-full object-contain" src="art-2.png" alt="Art 2" loading="lazy" /></div>
+              <div class="swiper-slide"><img class="aspect-16-10 w-full object-contain" src="art-3.png" alt="Art 3" loading="lazy" /></div>
+              <div class="swiper-slide"><img class="aspect-16-10 w-full object-contain" src="art-4.png" alt="Art 4" loading="lazy" /></div>
+            </div>
+          </div>
+          <button class="swiper-btn" id="artNext">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99.2 109.8" style="stroke-linecap:round;">
+              <path fill="none" stroke="currentColor" stroke-width="3" d="M93.8 104.8S74.6 54.9 4.6 54.9C74.6 54.9 93.8 5 93.8 5" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture" style="background-color:#F7E8A1;" class="section">
+      <div class="col-right-heading">
+        <div><h1 class="text-large break-words">Music</h1></div>
+      </div>
+      <div>
+        <div class="prose text-medium">
+          <p>text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music</p>
+        </div>
+      </div>
+      <div><!-- spacer --></div>
+      <div>
+        <div class="prose text-default">
+          <p>text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music text about music</p>
+          <p>text about music text about music text about music text about music</p>
+        </div>
+      </div>
+      <div>
+        <ul class="circles-grid">
+          <li class="circle-item">
+            <a href="#" class="circle-link text-default">link to something</a>
+            <span class="line-h2" aria-hidden="true"></span>
+            <span class="line-v2" aria-hidden="true"></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FUNDRAISING -->
+    <section id="sustainability" style="background-color:#E04507;" class="section">
+      <div class="col-right-heading">
+        <div><h1 class="text-large break-words">Fundraising for the new equipment</h1></div>
+      </div>
+      <div>
+        <div class="prose text-medium">
+          <p>Help us build the future of Young Guard Collective.</p>
+        </div>
+      </div>
+      <div><!-- spacer --></div>
+      <div>
+        <div class="prose text-default">
+          <p>We are raising funds to invest in new equipment that will allow us to bring higher quality performances and events to our community. Every contribution, no matter the size, helps us grow and continue our mission of curating and mediating cultural experiences.</p>
+          <p>Choose a suggested amount below or enter a custom donation. Your support means everything to us — thank you for being part of Young Guard Collective.</p>
+        </div>
+      </div>
+      <div class="col-right-only">
+        <button class="donate-text-btn" id="donate-btn">Donate</button>
+      </div>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section id="archive" style="background-color:#1D6813;" class="section">
+      <div class="col-right-heading">
+        <div><h1 class="text-large break-words">Archive</h1></div>
+      </div>
+      <div class="col-full">
+        <ul class="artists-grid">
+          <li><a href="#" class="artist-card">
+            <div class="artist-card-img-wrap">
+              <img class="object-cover" src="https://cms.rizomes.com/media/pages/rizomes-2025/7ee1ea84af-1767789069/segunda-juventud2-1024x.png" alt="2025" loading="lazy" />
+            </div>
+            <div class="artist-card-name text-default">2025</div>
+          </a></li>
+          <li><a href="#" class="artist-card">
+            <div class="artist-card-img-wrap">
+              <img class="object-cover" src="https://cms.rizomes.com/media/pages/2024/58b8dc05bc-1767789561/41-juliarocosa-1024x.png" alt="2024" loading="lazy" />
+            </div>
+            <div class="artist-card-name text-default">2024</div>
+          </a></li>
+          <li><a href="#" class="artist-card">
+            <div class="artist-card-img-wrap">
+              <img class="object-cover" src="https://cms.rizomes.com/media/pages/2023/037d9596dd-1767789526/16_tartarelena.png" alt="2023" loading="lazy" />
+            </div>
+            <div class="artist-card-name text-default">2023</div>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer text-default" id="contact">
+    <div class="footer-left">
+      <div class="prose">
+        <p>Young Guard Collective<br /><br />place of arts, music and words</p>
+      </div>
+      <div class="prose">
+        <p>Russian House,<br />Melbourne,<br />Australia</p>
+      </div>
+    </div>
+    <div class="footer-right">
+      <ul>
+        <li><a href="https://www.instagram.com/young.guard" target="_blank" class="hover-ul">Instagram</a></li>
+        <li><a href="https://www.facebook.com/young.guard11" target="_blank" class="hover-ul">Facebook</a></li>
+        <li><a href="https://t.me/melbournegrad" target="_blank" class="hover-ul">Telegram</a></li>
+        <li><a href="#" class="hover-ul">FAQ</a></li>
+        <li><a href="#" class="hover-ul">Terms and Conditions</a></li>
+        <li><a href="#" class="hover-ul">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</div><!-- end page-wrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Menu toggle
+  document.getElementById('menuToggle').addEventListener('click', function() {
+    const nav = document.getElementById('mainNav');
+    const isOpen = nav.style.display !== 'none';
+    nav.style.display = isOpen ? 'none' : 'flex';
+  });
+
+  // Swiper: intro
+  const introSwiper = new Swiper('#introSwiper', { loop: true });
+  document.getElementById('introPrev').addEventListener('click', () => introSwiper.slidePrev());
+  document.getElementById('introNext').addEventListener('click', () => introSwiper.slideNext());
+
+  // Swiper: forest
+  const forestSwiper = new Swiper('#forestSwiper', { loop: true });
+  document.getElementById('forestPrev').addEventListener('click', () => forestSwiper.slidePrev());
+  document.getElementById('forestNext').addEventListener('click', () => forestSwiper.slideNext());
+
+  // Swiper: art
+  const artSwiper = new Swiper('#artSwiper', { loop: true });
+  document.getElementById('artPrev').addEventListener('click', () => artSwiper.slidePrev());
+  document.getElementById('artNext').addEventListener('click', () => artSwiper.slideNext());
+
+  // ---- BOTANICAL SVG ICONS for Upcoming Events cards ----
+  const botanicals = [
+    // 1: Two-flower plant with spotted leaves (inspired by image 1)
+    `<svg viewBox="0 0 200 267" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:absolute;inset:0;display:block">
+      <rect width="200" height="267" fill="#F7E8A1"/>
+      <path d="M100,255 C100,218 97,188 93,152 C89,116 78,93 64,53" stroke="#7a3535" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <path d="M97,158 C102,126 118,98 137,50" stroke="#7a3535" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="52" cy="38" rx="21" ry="20" fill="#c8b820" opacity="0.8"/>
+      <ellipse cx="68" cy="27" rx="19" ry="18" fill="#8bbc20" opacity="0.7"/>
+      <ellipse cx="75" cy="47" rx="17" ry="16" fill="#c86a1a" opacity="0.55"/>
+      <ellipse cx="55" cy="55" rx="15" ry="14" fill="#6a1a7a" opacity="0.5"/>
+      <ellipse cx="128" cy="36" rx="21" ry="20" fill="#c8b820" opacity="0.8"/>
+      <ellipse cx="144" cy="25" rx="19" ry="18" fill="#8bbc20" opacity="0.7"/>
+      <ellipse cx="150" cy="46" rx="17" ry="16" fill="#c86a1a" opacity="0.55"/>
+      <ellipse cx="130" cy="53" rx="15" ry="14" fill="#6a1a7a" opacity="0.5"/>
+      <ellipse cx="74" cy="140" rx="40" ry="17" fill="#7a1a5a" opacity="0.52" transform="rotate(-33,74,140)"/>
+      <ellipse cx="128" cy="146" rx="40" ry="17" fill="#3a6a1a" opacity="0.46" transform="rotate(33,128,146)"/>
+      <circle cx="68" cy="135" r="5.5" fill="#1a0a3a" opacity="0.35"/><circle cx="81" cy="148" r="4" fill="#2a1a2a" opacity="0.3"/>
+      <circle cx="132" cy="140" r="5.5" fill="#1a0a3a" opacity="0.35"/><circle cx="119" cy="150" r="4" fill="#2a1a2a" opacity="0.3"/>
+      <ellipse cx="68" cy="190" rx="42" ry="18" fill="#8a1a3a" opacity="0.46" transform="rotate(-18,68,190)"/>
+      <ellipse cx="135" cy="195" rx="42" ry="18" fill="#2a4a8a" opacity="0.42" transform="rotate(18,135,195)"/>
+      <circle cx="62" cy="185" r="6" fill="#1a0a2a" opacity="0.3"/><circle cx="76" cy="197" r="4" fill="#2a1a3a" opacity="0.25"/>
+      <circle cx="137" cy="188" r="6" fill="#1a0a2a" opacity="0.3"/>
+      <ellipse cx="65" cy="230" rx="40" ry="16" fill="#6a6a1a" opacity="0.42" transform="rotate(-13,65,230)"/>
+      <ellipse cx="138" cy="234" rx="40" ry="16" fill="#3a1a7a" opacity="0.37" transform="rotate(13,138,234)"/>
+      <circle cx="60" cy="226" r="5" fill="#1a0a2a" opacity="0.28"/>
+    </svg>`,
+
+    // 2: Loose watercolor flowers (inspired by image 2 — blue, purple, cream)
+    `<svg viewBox="0 0 200 267" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:absolute;inset:0;display:block">
+      <rect width="200" height="267" fill="#F7E8A1"/>
+      <path d="M112,258 C110,222 106,192 102,158 C98,124 90,102 92,70" stroke="#3a6a1a" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <path d="M102,158 C97,142 82,126 70,100" stroke="#3a6a1a" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <ellipse cx="102" cy="54" rx="34" ry="32" fill="#f0e8d2" opacity="0.92"/>
+      <ellipse cx="93" cy="46" rx="23" ry="21" fill="#b8d8e8" opacity="0.72"/>
+      <ellipse cx="110" cy="43" rx="19" ry="17" fill="#3a5a9a" opacity="0.52"/>
+      <ellipse cx="66" cy="104" rx="31" ry="29" fill="#5a60c2" opacity="0.72"/>
+      <ellipse cx="58" cy="97" rx="23" ry="21" fill="#8a30a2" opacity="0.62"/>
+      <ellipse cx="74" cy="112" rx="19" ry="17" fill="#6060d2" opacity="0.52"/>
+      <ellipse cx="152" cy="197" rx="23" ry="27" fill="#2a2a9a" opacity="0.82"/>
+      <ellipse cx="143" cy="203" rx="17" ry="22" fill="#6a1a2a" opacity="0.67"/>
+      <ellipse cx="80" cy="147" rx="23" ry="9" fill="#2a6a1a" opacity="0.72" transform="rotate(-40,80,147)"/>
+      <ellipse cx="120" cy="153" rx="23" ry="9" fill="#3a7a2a" opacity="0.67" transform="rotate(30,120,153)"/>
+    </svg>`,
+
+    // 3: Seed pod plant (inspired by image 3 — dotted tulips, blue stem, olive leaves)
+    `<svg viewBox="0 0 200 267" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:absolute;inset:0;display:block">
+      <rect width="200" height="267" fill="#F7E8A1"/>
+      <path d="M97,262 C97,224 102,194 107,162 C112,132 102,112 87,82 C77,62 97,40 118,30" stroke="#8090c8" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+      <path d="M107,162 C122,147 148,142 162,122" stroke="#8090c8" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="120" cy="37" rx="19" ry="24" fill="#eaf2f8" opacity="0.92" transform="rotate(-10,120,37)"/>
+      <circle cx="113" cy="29" r="4.5" fill="#c8a020" opacity="0.82"/><circle cx="124" cy="27" r="3.5" fill="#c8a020" opacity="0.74"/>
+      <circle cx="130" cy="37" r="4.5" fill="#c8a020" opacity="0.82"/><circle cx="116" cy="46" r="3.5" fill="#c8a020" opacity="0.74"/>
+      <circle cx="126" cy="50" r="4" fill="#c8a020" opacity="0.78"/>
+      <ellipse cx="164" cy="132" rx="19" ry="24" fill="#eaf2f8" opacity="0.92" transform="rotate(22,164,132)"/>
+      <circle cx="156" cy="123" r="4.5" fill="#c8a020" opacity="0.82"/><circle cx="170" cy="121" r="3.5" fill="#c8a020" opacity="0.74"/>
+      <circle cx="174" cy="132" r="4.5" fill="#c8a020" opacity="0.82"/><circle cx="159" cy="140" r="3.5" fill="#c8a020" opacity="0.74"/>
+      <circle cx="170" cy="143" r="4" fill="#c8a020" opacity="0.78"/>
+      <ellipse cx="72" cy="170" rx="40" ry="12" fill="#8898b2" opacity="0.62" transform="rotate(-25,72,170)"/>
+      <ellipse cx="130" cy="177" rx="40" ry="12" fill="#6a7a30" opacity="0.62" transform="rotate(20,130,177)"/>
+      <ellipse cx="80" cy="218" rx="42" ry="13" fill="#3a4a7a" opacity="0.52" transform="rotate(-15,80,218)"/>
+      <ellipse cx="47" cy="157" rx="13" ry="9" fill="#1a1a4a" opacity="0.42" transform="rotate(-25,47,157)"/>
+      <ellipse cx="152" cy="164" rx="13" ry="9" fill="#1a1a4a" opacity="0.37" transform="rotate(20,152,164)"/>
+    </svg>`,
+
+    // 4: Organic blob with orange target circles (inspired by image 4 — sea anemone/coral)
+    `<svg viewBox="0 0 200 267" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:absolute;inset:0;display:block">
+      <rect width="200" height="267" fill="#F7E8A1"/>
+      <path d="M28,88 C18,66 38,33 70,27 C92,21 104,33 118,27 C143,19 173,42 177,68 C181,92 160,108 144,103 C128,98 116,113 100,111 C84,109 68,118 50,111 C32,104 38,110 28,88 Z" fill="#8abaa0" opacity="0.78"/>
+      <path d="M23,145 C18,124 34,112 56,110 C78,108 92,122 102,124 C112,126 130,114 150,114 C170,114 182,128 180,148 C177,168 160,178 142,173 C124,168 112,158 102,157 C92,156 80,168 60,171 C40,174 28,166 23,145 Z" fill="#d8d0c2" opacity="0.72"/>
+      <circle cx="50" cy="57" r="13" fill="#e04010" opacity="0.82"/><circle cx="50" cy="57" r="6.5" fill="#fad8c8" opacity="0.95"/>
+      <circle cx="80" cy="42" r="11" fill="#e04010" opacity="0.77"/><circle cx="80" cy="42" r="5.5" fill="#fad8c8" opacity="0.95"/>
+      <circle cx="110" cy="40" r="12" fill="#e04010" opacity="0.82"/><circle cx="110" cy="40" r="6" fill="#fad8c8" opacity="0.95"/>
+      <circle cx="142" cy="52" r="11" fill="#e04010" opacity="0.77"/><circle cx="142" cy="52" r="5.5" fill="#fad8c8" opacity="0.95"/>
+      <circle cx="163" cy="75" r="11" fill="#e04010" opacity="0.74"/><circle cx="163" cy="75" r="5.5" fill="#fad8c8" opacity="0.95"/>
+      <circle cx="36" cy="84" r="10" fill="#e04010" opacity="0.72"/><circle cx="36" cy="84" r="5" fill="#fad8c8" opacity="0.95"/>
+      <circle cx="132" cy="91" r="10" fill="#e04010" opacity="0.72"/><circle cx="132" cy="91" r="5" fill="#fad8c8" opacity="0.95"/>
+      <circle cx="40" cy="136" r="2.5" fill="#4a4a5a" opacity="0.42"/><circle cx="53" cy="128" r="2" fill="#4a4a5a" opacity="0.37"/>
+      <circle cx="67" cy="140" r="2.5" fill="#4a4a5a" opacity="0.42"/><circle cx="82" cy="130" r="2" fill="#4a4a5a" opacity="0.37"/>
+      <circle cx="97" cy="142" r="2.5" fill="#4a4a5a" opacity="0.42"/><circle cx="113" cy="130" r="2" fill="#4a4a5a" opacity="0.37"/>
+      <circle cx="130" cy="140" r="2.5" fill="#4a4a5a" opacity="0.42"/><circle cx="147" cy="130" r="2" fill="#4a4a5a" opacity="0.37"/>
+      <circle cx="163" cy="142" r="2.5" fill="#4a4a5a" opacity="0.42"/>
+      <circle cx="58" cy="153" r="12" fill="#d84008" opacity="0.78"/><circle cx="58" cy="153" r="6" fill="#fad8c8" opacity="0.95"/>
+      <circle cx="92" cy="161" r="11" fill="#d84008" opacity="0.74"/><circle cx="92" cy="161" r="5.5" fill="#fad8c8" opacity="0.95"/>
+      <circle cx="125" cy="155" r="12" fill="#d84008" opacity="0.78"/><circle cx="125" cy="155" r="6" fill="#fad8c8" opacity="0.95"/>
+      <circle cx="158" cy="147" r="10" fill="#d84008" opacity="0.72"/><circle cx="158" cy="147" r="5" fill="#fad8c8" opacity="0.95"/>
+    </svg>`
+  ];
+
+  document.querySelectorAll('#programme .artist-card-img-wrap').forEach((wrap) => {
+    if (!wrap.querySelector('img')) {
+      wrap.innerHTML = botanicals[Math.floor(Math.random() * botanicals.length)];
+    }
+  });
+
+  // ---- Event link chooser popup ----
+  document.getElementById('toggle-vombatovy').addEventListener('click', function(e) {
+    const popup = document.getElementById('popup-vombatovy');
+    popup.classList.toggle('open');
+    e.stopPropagation();
+  });
+  document.addEventListener('click', function() {
+    document.getElementById('popup-vombatovy').classList.remove('open');
+  });
+  document.getElementById('popup-vombatovy').addEventListener('click', function(e) {
+    e.stopPropagation();
+  });
+
+  // ---- Donation circles ----
+  const donateBtn = document.getElementById('donate-btn');
+  document.querySelectorAll('.donation-circle').forEach(function(circle) {
+    circle.addEventListener('click', function() {
+      document.querySelectorAll('.donation-circle').forEach(function(c) {
+        c.classList.remove('selected');
+      });
+      circle.classList.add('selected');
+      donateBtn.disabled = false;
+    });
+  });
+  donateBtn.addEventListener('click', function() {
+    const selected = document.querySelector('.donation-circle.selected');
+    if (selected) {
+      alert('Thank you for donating ' + selected.dataset.amount + '!');
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
