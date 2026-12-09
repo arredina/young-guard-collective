@@ -631,8 +631,6 @@
       gap: calc(var(--unit--default) * 0.75);
       padding-top: calc(var(--unit--default) * 0.25);
     }
-    #row-vombatovy.open .event-desc { display: none; }
-    #row-vombatovy.open .event-register { display: flex; }
 
     .event-popup {
       display: none;
@@ -1168,16 +1166,25 @@
   });
 
   // ---- Event registration panel ----
-  document.getElementById('toggle-vombatovy').addEventListener('click', function(e) {
-    document.getElementById('row-vombatovy').classList.toggle('open');
-    e.stopPropagation();
-  });
-  document.addEventListener('click', function() {
-    document.getElementById('row-vombatovy').classList.remove('open');
-  });
-  document.getElementById('register-vombatovy').addEventListener('click', function(e) {
-    e.stopPropagation();
-  });
+  (function() {
+    var desc = document.getElementById('desc-vombatovy');
+    var reg  = document.getElementById('register-vombatovy');
+    reg.style.display = 'none';
+
+    document.getElementById('toggle-vombatovy').addEventListener('click', function(e) {
+      var isOpen = reg.style.display === 'flex';
+      reg.style.display  = isOpen ? 'none' : 'flex';
+      desc.style.display = isOpen ? ''     : 'none';
+      e.stopPropagation();
+    });
+
+    document.addEventListener('click', function() {
+      reg.style.display  = 'none';
+      desc.style.display = '';
+    });
+
+    reg.addEventListener('click', function(e) { e.stopPropagation(); });
+  })();
 
   // ---- Donation circles ----
   const donateBtn = document.getElementById('donate-btn');
